@@ -1,20 +1,41 @@
 import Image from "next/image";
 import Link from "next/link";
 import Head from "next/head";
+import Page from "@/app/about/page";
+import {NextPageContext} from "next";
+import Layout from "@/components/Layouts/Layout";
+// 👇 متادیتای این صفحه
+export const metadata = {
+    title: "Home Page",
+    description: "Welcome to React Advance",
+};
+export default function Home(props) {
+    return (
+        <div className={"container"}>
+            <Head>
+                <title>
+                    Home Page
+                </title>
+            </Head>
+            <Layout>
+                <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+                    <main
+                        className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+                        <h1 className="title">
+                            Welcome to React Advance
+                        </h1>
+                        <Link href="/about">
+                            About Us
+                        </Link>
+                    </main>
+                </div>
+            </Layout>
+        </div>
+    );
+}
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <h1 className="title">
-          Welcome to React Advance
-        </h1>
-        <Link href="/about">
-          <a href="">
-            About Us
-          </a>
-        </Link>
-      </main>
-    </div>
-  );
+Home.getInitialProps = async (ctx: NextPageContext) => {
+    const res = await fetch('https://api.github.com/repos/vercel/next.js')
+    const json = await res.json()
+    return {stars: json.stargazers_count}
 }
