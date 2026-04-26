@@ -4,11 +4,18 @@ import Head from "next/head";
 import Page from "@/app/about/page";
 import {NextPageContext} from "next";
 import Layout from "@/components/Layouts/Layout";
+import styled from 'styled-components';
+
 // 👇 متادیتای این صفحه
 export const metadata = {
     title: "Home Page",
     description: "Welcome to React Advance",
 };
+const Title = styled.h1`
+    font-size: 4rem;
+    text-align: ${(props) => props.align};
+    color: aqua;
+`
 export default function Home(props) {
     return (
         <div className={"container"}>
@@ -19,6 +26,9 @@ export default function Home(props) {
             </Head>
             <Layout>
                 <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+                   <Title align="left">
+                       Hello Bro From Style Components!
+                   </Title>
                     <main
                         className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
                         <h1 className="title">
