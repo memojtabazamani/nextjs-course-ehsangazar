@@ -1,10 +1,13 @@
+'use client'
 import Layout from "@/components/Layouts/Layout";
-import "./About.less"
-import styles from './About.module.css'
 export default function Page() {
     return (
+
         <Layout>
-            <div className={styles.myClass}>
+            <div style={{
+                fontSize: '2rem',
+                backgroundColor: 'white',
+            }}>
                 This is from Module!
             </div>
             <div className={"about container"}>
@@ -13,6 +16,13 @@ export default function Page() {
             <p>
                 Paragraph!
             </p>
+            <style jsx>
+                {`
+                p {
+                    color: red;
+                }
+            `}
+            </style>
         </Layout>
 
     )

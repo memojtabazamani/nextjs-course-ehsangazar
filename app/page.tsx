@@ -28,6 +28,9 @@ export default function Home(props) {
                             About Us
                         </Link>
                     </main>
+                    <p>
+                        Sample P
+                    </p>
                 </div>
             </Layout>
         </div>
