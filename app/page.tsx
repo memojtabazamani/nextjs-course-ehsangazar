@@ -4,7 +4,7 @@ import Link from "next/link";
 import Head from "next/head";
 import Page from "@/app/about/page";
 import {NextPageContext} from "next";
-import Layout from "@/components/Layouts/Layout";
+import Layout from "@/containers/Layouts/Layout";
 import styled from 'styled-components';
 import {css} from '@emotion/css'
 const color = "pink";

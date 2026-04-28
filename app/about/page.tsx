@@ -1,5 +1,5 @@
 'use client'
-import Layout from "@/components/Layouts/Layout";
+import Layout from "@/containers/Layouts/Layout";
 export default function Page() {
     return (
 
